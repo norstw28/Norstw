@@ -2,17 +2,19 @@
 
 ไฟล์ zip นี้รวมทุกอย่างที่ต้องใช้คู่กับคำสั่งสำหรับ GitHub Copilot
 
-## ในชุดนี้มีอะไร
+## ในที่เก็บนี้มีอะไร
 | ไฟล์/โฟลเดอร์ | หน้าที่ |
 | --- | --- |
 | `COPILOT_PROMPT.md` | คำสั่งที่ส่งให้ Copilot |
-| `www/` | ตัวแอป (index.html, ไอคอน, manifest) |
+| `www/` | ตัวแอปจริง (index.html, sw.js, manifest, ไอคอน) — ตรงกับ `webDir` ใน `capacitor.config.json` |
 | `package.json`, `capacitor.config.json` | ตั้งค่า Capacitor สำหรับห่อเป็น Android |
-| `github-workflows/build-apk.yml` | ขั้นตอนสร้าง APK อัตโนมัติ (Copilot จะย้ายไป `.github/workflows/`) |
-| `github-config/copilot-instructions.md` | กติกาถาวรของโปรเจกต์ (Copilot จะย้ายไป `.github/`) |
-| `tests/core.test.js` | เทสต์ตรรกะ 32 ข้อ |
+| `.github/workflows/build-apk.yml` | ขั้นตอนสร้าง APK อัตโนมัติ (รัน `npm test` ก่อน แล้วจึง build) |
+| `.github/copilot-instructions.md` | กติกาถาวรของโปรเจกต์ (Copilot อ่านจากตำแหน่งนี้) |
+| `tests/core.test.js` | เทสต์ตรรกะ 2 ตัว บน/ล่าง (48 ข้อ) |
+| `core3.js`, `core3.test.js` | ต้นแบบเลข 3 ตัว ตรง/โต๊ด แบบแยกไฟล์ ยังไม่เชื่อมกับแอป (48 ข้อ) |
 | `docs/SPEC.md` | ข้อกำหนดแอปรุ่นแรก |
 | `docs/TEST-CHECKLIST.md` | รายการทดสอบบนโทรศัพท์จริง |
+| `docs/DESIGN-3DIGIT.md`, `schema3.sql` | แบบร่างเลข 3 ตัว และแบบแผน SQLite อ้างอิง |
 
 ## ข้อควรรู้ก่อนเริ่ม (ตามจริง)
 - ผู้ช่วยที่เขียนชุดนี้ **ไม่ได้รัน** workflow สร้าง APK เพราะไม่มีอินเทอร์เน็ตในเครื่องทดสอบ จึงยังไม่รับรองว่า build ผ่านตั้งแต่ครั้งแรก นี่คือเหตุผลที่คำสั่งให้ Copilot แก้และรันซ้ำจนสำเร็จ
@@ -36,7 +38,7 @@
 
 ## ทางเลือกไม่ใช้ Copilot
 1. ทำขั้นตอน 1–3 ด้านบน
-2. สร้างไฟล์ workflow ให้อยู่ที่ `.github/workflows/build-apk.yml` โดยกด **Add file → Create new file** พิมพ์ชื่อไฟล์เป็น `.github/workflows/build-apk.yml` (พิมพ์เครื่องหมาย / เพื่อสร้างโฟลเดอร์) และวางเนื้อหาจาก `github-workflows/build-apk.yml` (ขั้นตอนนี้ต้องวางข้อความเอง)
+2. ไม่ต้องสร้าง workflow ใหม่ เพราะมีอยู่ที่ `.github/workflows/build-apk.yml` แล้ว ตรวจว่ามีไฟล์นี้ในแท็บ Code (ถ้าไม่มี ให้กด **Add file → Create new file** พิมพ์ชื่อ `.github/workflows/build-apk.yml` แล้ววางเนื้อหาจากเทมเพลตที่ต้องการ)
 3. ไปที่แท็บ **Actions** เลือก **Build APK** แล้วกด **Run workflow**
 4. เมื่อสำเร็จ ดาวน์โหลด APK จาก **Releases** เหมือนขั้นตอน 9–10
 

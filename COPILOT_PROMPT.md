@@ -7,16 +7,13 @@
 คุณคือวิศวกรที่รับงานในที่เก็บ (repository) นี้ เป้าหมายคือให้ GitHub Actions สร้างไฟล์ APK (debug) ของแอป "บันทึกโพย 2 ตัว บน/ล่าง" ได้สำเร็จ โดยเจ้าของโปรเจกต์ใช้โทรศัพท์เครื่องเดียว ไม่มีคอมพิวเตอร์ และไม่เขียนโค้ด
 
 ## บริบท
-- แอปเป็นเว็บแอปไฟล์เดียวที่ `www/index.html` ห่อด้วย Capacitor 7 (ดู `package.json`, `capacitor.config.json`)
+- แอปเป็นเว็บแอปไฟล์เดียวที่ `www/index.html` ห่อด้วย Capacitor 7 (ดู `package.json`, `capacitor.config.json`) — ไฟล์เว็บต้องอยู่ใน `www/` ให้ตรงกับ `webDir`
 - ข้อกำหนดเต็มอยู่ที่ `docs/SPEC.md` ห้ามขัดกับไฟล์นี้
-- มีเทสต์ตรรกะที่ `tests/core.test.js` รันด้วย `npm test`
-- ไฟล์ workflow ต้นแบบอยู่ที่ `github-workflows/build-apk.yml` และคำแนะนำถาวรอยู่ที่ `github-config/copilot-instructions.md` (โฟลเดอร์ทั้งสองถูกตั้งชื่อไม่ให้ขึ้นต้นด้วยจุด เพื่อให้อัปโหลดจากมือถือได้)
+- มีเทสต์ตรรกะที่ `tests/core.test.js` (รุ่น 2 ตัว) และ `core3.test.js` (รุ่น 3 ตัว แยกไฟล์) รันด้วย `npm test`
+- workflow อยู่ที่ `.github/workflows/build-apk.yml` และคำแนะนำถาวรอยู่ที่ `.github/copilot-instructions.md` แล้ว (ย้ายเสร็จแล้ว ไม่ต้องย้ายซ้ำ)
 
 ## งานที่ต้องทำ (ตามลำดับ)
-1. ย้ายไฟล์ให้อยู่ในตำแหน่งที่ GitHub ใช้งานจริง:
-   - `github-workflows/build-apk.yml` → `.github/workflows/build-apk.yml`
-   - `github-config/copilot-instructions.md` → `.github/copilot-instructions.md`
-   แล้วลบโฟลเดอร์ `github-workflows` และ `github-config` เดิมออก
+1. ตรวจว่าไฟล์เว็บอยู่ใน `www/` ครบ (index.html, sw.js, manifest.webmanifest, icon-192.png, icon-512.png) และเทสต์อยู่ใน `tests/` แล้ว — ถ้ามีไฟล์หลุดออกมาที่ root ให้ย้ายกลับให้ตรง
 2. รัน `npm install` และ `npm test` ให้ผ่านทุกเทสต์ ห้ามแก้เทสต์เพื่อให้ผ่าน
 3. ตรวจ workflow ให้สร้าง Android project (`npx cap add android` ถ้ายังไม่มีโฟลเดอร์ `android`), รัน `npx cap sync android`, และ `./gradlew assembleDebug` สำเร็จ ถ้า Capacitor, Gradle, JDK หรือ Android SDK เวอร์ชันไม่เข้ากัน ให้ปรับเวอร์ชันใน `package.json` และ workflow ให้เข้ากัน
 4. ตรวจว่าแอปบน Android ส่งออกไฟล์สำรองได้: ฟังก์ชัน `download()` ใน `www/index.html` ใช้ปลั๊กอิน Filesystem + Share ของ Capacitor เมื่อรันในแอปจริง ให้ตรวจว่าปลั๊กอินถูกติดตั้งและ sync แล้ว และการนำเข้าไฟล์ JSON ผ่าน `<input type="file">` ใช้ได้ใน WebView ถ้าไม่ได้ ให้แก้เฉพาะส่วนนี้

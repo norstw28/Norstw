@@ -4,21 +4,36 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: write
 
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build:
+  test:
+    name: ตรวจตรรกะ (npm test)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Arrange files into www/ and tests/
-        run: |
-          mkdir -p www tests
-          cp index.html sw.js manifest.webmanifest icon-192.png icon-512.png www/
-          cp core.test.js tests/core.test.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run logic tests
+        run: npm test
+
+  build:
+    name: สร้าง APK
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
@@ -31,9 +46,6 @@ jobs:
 
       - name: Install dependencies
         run: npm install
-
-      - name: Run logic tests
-        run: npm test
 
       - name: Add Android platform if missing
         run: |
@@ -58,6 +70,7 @@ jobs:
           path: poy-debug.apk
 
       - name: Publish APK to a GitHub Release
+        if: github.event_name != 'pull_request'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-${{ github.run_number }}
