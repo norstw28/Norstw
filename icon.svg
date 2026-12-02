@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="LOTTO MOBILE Rangsiman's">
+  <rect width="512" height="512" fill="#0E2219"/>
+  <rect x="52" y="52" width="408" height="408" rx="90" fill="#142E22" stroke="#C4A259" stroke-width="14"/>
+  <rect x="86" y="86" width="340" height="340" rx="64" fill="none" stroke="#8A7240" stroke-width="4" opacity="0.8"/>
+  <text x="256" y="294" text-anchor="middle" fill="#C4A259" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="168" font-weight="800" letter-spacing="-4">LM</text>
+  <rect x="182" y="348" width="148" height="16" rx="8" fill="#6FB594"/>
+</svg>

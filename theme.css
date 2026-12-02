@@ -1,0 +1,118 @@
+/* LOTTO MOBILE — Rangsiman's Brand Theme & Readability Layer */
+:root {
+  --brand: #0e2219;
+  --brand-2: #142e22;
+  --brand-mint: #6fb594;
+  --brand-mint-soft: #a5d4bd;
+  --brand-gold: #c4a259;
+  --brand-gold-dim: #8a7240;
+
+  /* Work surface */
+  --bg: #f6f7f4;
+  --paper: #ffffff;
+  --ink: #141d18;
+  --muted: #58645c;
+  --line: #dce3d9;
+  --line-2: #ebf0e8;
+
+  /* Semantic colors (2-digit & 3-digit) */
+  --green: #1b5e20;
+  --green-2: #2e7d32;
+  --green-3: #e8f1e4;
+  --green-4: #f2f7ef;
+  --purple: #6a1b9a;
+  --purple-2: #f4ecf8;
+  --blue-3d: #1565c0;
+  --blue-3d-bg: #eef4fc;
+  --amber-3d: #b45309;
+  --amber-3d-bg: #fff7e8;
+}
+
+.app {
+  background: radial-gradient(600px 240px at 100% -80px, rgba(111, 181, 148, 0.14) 0, transparent 70%), var(--bg);
+}
+
+/* Brand App Bar */
+.appbar {
+  background: linear-gradient(135deg, #0b1b14 0%, #0e2219 55%, #142e22 100%);
+  border-bottom: 1px solid rgba(196, 162, 89, 0.35);
+}
+
+.brand-mark {
+  background: #142e22;
+  border: 1.5px solid var(--brand-gold);
+  color: var(--brand-gold);
+  box-shadow: inset 0 1px 0 rgba(196, 162, 89, 0.25);
+}
+
+.brand-text h1 {
+  color: var(--brand-mint-soft);
+  letter-spacing: 0.4px;
+}
+
+.brand-text p {
+  font-size: 12px;
+  color: rgba(244, 247, 245, 0.84);
+}
+
+.app-chip {
+  font-size: 11px;
+  border-color: rgba(196, 162, 89, 0.55);
+  color: var(--brand-gold);
+  background: rgba(20, 46, 34, 0.85);
+}
+
+/* Primary Buttons & Bottom Nav */
+.btn.primary {
+  background: linear-gradient(180deg, #163326, #0e2219);
+  border-color: rgba(196, 162, 89, 0.4);
+  color: #f6f8f6;
+  box-shadow: 0 2px 6px rgba(14, 34, 25, 0.22);
+}
+
+.tab-btn {
+  font-size: 12px;
+}
+
+.tab-btn.on {
+  color: var(--brand);
+}
+
+.tab-btn.on .tab-ico {
+  background: rgba(111, 181, 148, 0.2);
+}
+
+.tab-btn.on::before {
+  background: var(--brand-gold);
+  width: 28px;
+}
+
+/* Thai Readability Minimums (>= 12px) */
+.field > label,
+.field-label,
+.total-cell .lbl,
+.htot .k,
+.hd-row.head,
+.tot-row.head > div,
+.export-row .ex-txt small,
+.banner-text span,
+.held .h-reason,
+.tag,
+.rh-meta .tag,
+.mini-legend span {
+  font-size: 12px;
+}
+
+/* Prevent delete button overflow in review rows */
+.item-main {
+  grid-template-columns: 52px 82px minmax(0, 1fr) 44px;
+}
+
+@media (max-width: 374px) {
+  .tab-btn {
+    font-size: 11.5px;
+  }
+  .item-main {
+    grid-template-columns: 46px 74px minmax(0, 1fr) 44px;
+  }
+}
