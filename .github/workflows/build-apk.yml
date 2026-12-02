@@ -42,6 +42,9 @@ jobs:
       - name: Run logic tests
         run: npm test
 
+      - name: Apply brand theme to www/index.html
+        run: node scripts/apply-brand-theme.mjs www/index.html
+
       - name: Add Android platform if missing
         run: |
           if [ ! -d android ]; then npx cap add android; fi
