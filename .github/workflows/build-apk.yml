@@ -17,7 +17,7 @@ jobs:
       - name: Arrange files into www/ and tests/
         run: |
           mkdir -p www tests
-          cp index.html sw.js manifest.webmanifest icon-192.png icon-512.png www/
+          cp index.html theme.css sw.js manifest.webmanifest icon.svg icon-192.png icon-512.png www/
           cp core.test.js tests/core.test.js
 
       - uses: actions/setup-node@v4
