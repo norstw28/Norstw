@@ -42,9 +42,26 @@ jobs:
       - name: Run logic tests
         run: npm test
 
+      - name: Apply brand theme to www/index.html
+        run: node scripts/apply-brand-theme.mjs www/index.html
+
       - name: Add Android platform if missing
         run: |
           if [ ! -d android ]; then npx cap add android; fi
+
+      - name: Apply brand launcher icons to Android
+        run: |
+          RES=android/app/src/main/res
+          for pair in "mdpi:48:108" "hdpi:72:162" "xhdpi:96:216" "xxhdpi:144:324" "xxxhdpi:192:432"; do
+            IFS=':' read -r d sz fsz <<< "$pair"
+            mkdir -p "$RES/mipmap-$d"
+            rsvg-convert -w "$sz" -h "$sz" icon.svg -o "$RES/mipmap-$d/ic_launcher.png"
+            rsvg-convert -w "$sz" -h "$sz" icon.svg -o "$RES/mipmap-$d/ic_launcher_round.png"
+            rsvg-convert -w "$fsz" -h "$fsz" icon.svg -o "$RES/mipmap-$d/ic_launcher_foreground.png"
+          done
+          if [ -f "$RES/values/ic_launcher_background.xml" ]; then
+            sed -i 's/#[0-9A-Fa-f]\{6,8\}/#0E2219/g' "$RES/values/ic_launcher_background.xml"
+          fi
 
       - name: Sync web files into Android project
         run: npx cap sync android
