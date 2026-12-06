@@ -93,14 +93,13 @@ function sheetXml3(slip,entries3){
     put(c1+r,'5',e.entered_number);putNum(c2+r,'5',e.amount);
   }
   const todSort=[...tods].sort((a,b)=>b.amount-a.amount||a.number.localeCompare(b.number));
-  let uText='',vText='',todOverflow=0;
-  for(const e of todSort){
-    const seg=`${e.entered_number} = ${e.amount}`;
-    if(uText==='')uText=seg;
-    else if(vText==='')vText=seg;
+  let todOverflow=0;
+  for(let i=0;i<todSort.length;i++){
+    const e=todSort[i],seg=`${e.entered_number} = ${e.amount}`;
+    if(i<27)put('U'+(3+i),'37',seg);
+    else if(i<54)put('V'+(3+i-27),'37',seg);
     else todOverflow++;
   }
-  if(uText)put('U3','37',uText);if(vText)put('V3','37',vText);
   const notes=[];
   if(todOverflow>0)notes.push(`โต๊ดเกินช่อง +${todOverflow} ตัว`);
   if(straightOverflow>0)notes.push(`ตรงเกินช่อง +${straightOverflow} ตัว`);

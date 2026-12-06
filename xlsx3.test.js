@@ -22,7 +22,24 @@ T('straight 005 under last digit 5 at K3, baht as number',()=>{
   assert(/<c r="L3" s="\d+"><v>5<\/v><\/c>/.test(xml));
 });
 T('straight 999 decimal baht kept',()=>{assert(/<c r="T3" s="\d+"><v>1200.5<\/v><\/c>/.test(xml))});
-T('tod shows baht not satang',()=>{assert(xml.includes('321 = 50'));assert(xml.includes('789 = 20'));assert(!xml.includes('5000'));assert(!xml.includes('2000'))});
+T('tod fills U3 then U4',()=>{
+  assert(/<c r="U3" s="\d+" t="inlineStr"><is><t xml:space="preserve">321 = 50<\/t><\/is><\/c>/.test(xml));
+  assert(/<c r="U4" s="\d+" t="inlineStr"><is><t xml:space="preserve">789 = 20<\/t><\/is><\/c>/.test(xml));
+  assert(!xml.includes('5000'));assert(!xml.includes('2000'));
+});
+const tods55=[];
+for(let a=0;a<=9&&tods55.length<55;a++)for(let b=a;b<=9&&tods55.length<55;b++)for(let c=b;c<=9&&tods55.length<55;c++){
+  const s=''+a+b+c;tods55.push({type:'โต๊ด',number:s,entered_number:s,amount:100-tods55.length});
+}
+const xml54=sheetXml3(slip,tods55.slice(0,54));
+T('54 tods fit U3:U29 and V3:V29 with no overflow',()=>{
+  assert(!xml54.includes('โต๊ดเกินช่อง'));
+  assert(/<c r="U29" s="\d+" t="inlineStr">/.test(xml54));
+  assert(/<c r="V3" s="\d+" t="inlineStr">/.test(xml54));
+  assert(/<c r="V29" s="\d+" t="inlineStr">/.test(xml54));
+});
+const xml55=sheetXml3(slip,tods55);
+T('55th tod triggers overflow +1',()=>{assert(xml55.includes('โต๊ดเกินช่อง +1 ตัว'))});
 const full=[];
 for(let n=0;n<1000;n++){const s=String(n).padStart(3,'0');full.push({type:'ตรง',number:s,entered_number:s,amount:1})}
 const xmlFull=sheetXml3(slip,full);
