@@ -1,4 +1,4 @@
-// ==CORE3== เลข 3 ตัว ตรง/โต๊ด (ไฟล์อิสระ ยังไม่ได้เชื่อมกับ index.html)
+// ==CORE3== เลข 3 ตัว ตรง/โต๊ด
 const TYPE3=['ตรง','โต๊ด'];
 function norm3(s){
   return String(s).replace(/[๐-๙]/g,c=>'๐๑๒๓๔๕๖๗๘๙'.indexOf(c)).replace(/[０-９]/g,c=>String(c.charCodeAt(0)-0xFF10))
@@ -75,7 +75,7 @@ function parseText3(text,mode){
       }else{hold(raw,t.length===1?'ไม่ระบุว่าตรงหรือโต๊ด':'รูปแบบไม่ชัด');continue}
     }
     for(const [ty,a] of out){
-      rows.push({number:ty==='โต๊ด'?canonTod(num):num,entered:num,type:ty,amount:a/100,raw});
+      rows.push({number:ty==='โต๊ด'?canonTod(num):num,entered:num,entered_number:num,type:ty,amount:a/100,raw});
       if(ty==='โต๊ด'&&permCount(num)===1)warnings.push({raw,msg:'เลขตอง โต๊ดเท่ากับตรง'});
     }
   }
@@ -84,15 +84,16 @@ function parseText3(text,mode){
 function mergePlan3(existing,incoming){
   const key=(ty,n)=>ty+'|'+(ty==='โต๊ด'?canonTod(n):n);
   const old=new Map(existing.map(e=>[key(e.type,e.number),Math.round(e.amount*100)]));
-  const add=new Map(),order=[];
+  const add=new Map(),ent=new Map(),order=[];
   for(const r of incoming){
     const k=key(r.type,r.number);
     if(!add.has(k)){add.set(k,0);order.push([k,r.type,r.type==='โต๊ด'?canonTod(r.number):r.number])}
     add.set(k,add.get(k)+Math.round(r.amount*100));
+    ent.set(k,r.entered_number||r.entered||r.number);
   }
   return order.map(([k,ty,n])=>{
     const o=old.has(k)?old.get(k):null,a=add.get(k);
-    return {number:n,type:ty,old:o===null?null:o/100,add:a/100,next:((o||0)+a)/100};
+    return {number:n,entered_number:ent.get(k),type:ty,old:o===null?null:o/100,add:a/100,next:((o||0)+a)/100};
   });
 }
 function totals3(entries){
@@ -103,6 +104,7 @@ function totals3(entries){
 function validEntry3(e){
   return !!e&&typeof e.entry_id==='string'&&typeof e.slip_id==='string'&&TYPE3.includes(e.type)
     &&/^\d{3}$/.test(e.number)&&(e.type==='ตรง'||e.number===canonTod(e.number))
+    &&(e.entered_number===undefined||(/^\d{3}$/.test(e.entered_number)&&(e.type==='ตรง'?e.entered_number===e.number:canonTod(e.entered_number)===e.number)))
     &&Number.isFinite(e.amount)&&e.amount>0&&Math.abs(e.amount*100-Math.round(e.amount*100))<1e-6;
 }
 // ==END CORE3==
